@@ -53,7 +53,7 @@ ol.steps,ul.pts{margin:6px 0 4px;padding-left:20px;font-size:13.5px}ol.steps li,
 .mini .num{display:block;font-family:Pretendard,sans-serif;font-weight:900;font-size:26px;color:var(--bl);line-height:1.1}.mini.wide{grid-column:1/-1}
 .notice{border-left:5px solid var(--bl)}.notice .d{font-size:12px;color:var(--mu);font-weight:700}
 nav.tab{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e0d0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:9}
-nav.tab .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tab .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tab button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--mu);padding:6px 0;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-radius:12px}
 nav.tab button svg{width:24px;height:24px}
 nav.tab button[aria-selected=true]{color:var(--bl);background:var(--b10)}
@@ -141,7 +141,7 @@ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 prep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',
 pack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M5 12h14"/></svg>',
 help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6M12 17h.01"/></svg>'};
-const TABS=[['home','홈'],['plan','일정'],['prep','준비'],['pack','짐 싸기'],['help','도움말']];
+const TABS=[['home','홈 · 일정'],['prep','준비'],['pack','짐 싸기'],['help','도움말']];
 const S={get(k){try{return JSON.parse(localStorage.getItem('dux-camp-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dux-camp-'+k,JSON.stringify(v))}catch(e){}}};
 let done=S.get('done')||{};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -188,12 +188,13 @@ document.getElementById('rk').style.left=(p*100)+'%';document.getElementById('tr
 document.getElementById('tlab').textContent=p>=1?'🚀 준비 끝! 상하이에서 만나요':`출발 준비 ${d}/${n} · 하나씩 체크할수록 로켓이 상하이로 날아가요`}
 const V={
 home(){const P=PREP.filter(i=>!done['prep-'+i.id]).slice(0,3);
-return `<h2><span class="f">Hello!</span>먼저 무엇을 보면 되나요?</h2><svg class="squig" viewBox="0 0 300 70" width="200" aria-hidden="true"><path d="M4 52c26-6 34-40 52-36s-8 40 12 42 22-46 42-44 -6 42 16 42 20-40 40-40 0 38 22 38 30-30 44-46" fill="none" stroke="#F4C23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="buddy"><img src="${BUDDY}" alt="우주복을 입은 캠프 친구 캐릭터"><div class="bub" id="tip" role="button" tabindex="0">${TIPS[tipI%TIPS.length]}<span class="tap">눌러서 다음 이야기 →</span></div></div>
+return `<h2><span class="f">Our Journey</span>3박 4일, 어디를 가나요?</h2><svg class="squig" viewBox="0 0 300 70" width="200" aria-hidden="true"><path d="M4 52c26-6 34-40 52-36s-8 40 12 42 22-46 42-44 -6 42 16 42 20-40 40-40 0 38 22 38 30-30 44-46" fill="none" stroke="#F4C23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="lead">순서만 안내해요. 시간과 집합 장소는 운영진 공지로 알려 드려요. 현장 사정에 따라 순서가 바뀔 수 있어요.</p>
+${DAYS.map((d,i)=>`<div class="day${d.dk?' dk':''}" style="background:${d.c}"><span class="orb" aria-hidden="true">${['🛬','🤖','🚕','🎓'][i]}</span><div class="h"><span class="f">${d.d}</span><span class="dt">${d.dt}</span></div><div class="t">${d.t}${d.ko?' · '+d.ko:''}</div><ul>${d.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<h2 style="margin-top:22px;font-size:18px">새 소식은?</h2>
 ${NOTICES.map(n=>`<div class="card notice"><div class="d">${n.d}</div><h3>${n.t}</h3><p>${n.p}</p></div>`).join('')}
-${quiz()}<h2 style="margin-top:18px;font-size:18px">아직 남은 준비는?</h2>
+<div class="buddy"><img src="${BUDDY}" alt="우주복을 입은 캠프 친구 캐릭터"><div class="bub" id="tip" role="button" tabindex="0">${TIPS[tipI%TIPS.length]}<span class="tap">눌러서 다음 이야기 →</span></div></div>
+<h2 style="margin-top:14px;font-size:18px">아직 남은 준비는?</h2>
 ${P.length?P.map(i=>`<div class="card" style="padding:12px 14px"><b>${i.t}</b></div>`).join('')+`<button class="link" style="border:0;cursor:pointer" onclick="go('prep')">준비 목록 전체 보기</button>`:'<div class="card"><b>준비를 모두 마쳤어요.</b></div>'}`},
-plan(){return `<h2><span class="f">Our Journey</span>3박 4일, 어디를 가나요?</h2><p class="lead">순서만 안내해요. 시간과 집합 장소는 운영진 공지로 알려 드려요. 현장 사정에 따라 순서가 바뀔 수 있어요.</p>
-${DAYS.map((d,i)=>`<div class="day${d.dk?' dk':''}" style="background:${d.c}"><span class="orb" aria-hidden="true">${['🛬','🤖','🚕','🎓'][i]}</span><div class="h"><span class="f">${d.d}</span><span class="dt">${d.dt}</span></div><div class="t">${d.t}${d.ko?' · '+d.ko:''}</div><ul>${d.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`},
 prep(){return `<h2><span class="f">Get Ready</span>출발 전에 무엇을 준비하나요?</h2><p class="lead">위에서부터 순서대로 하면 돼요. <span class="tag t-must">필수</span>는 꼭, <span class="tag t-good">권장</span>은 있으면 훨씬 편해요.</p>
 ${allDone(PREP,'prep')?`<div class="yay"><img src="${BUDDY}" alt=""><h3 style="margin:6px 0 2px">준비 끝! 상하이에서 만나요</h3><p style="margin:0;color:var(--mu);font-size:13.5px">짐 싸기 목록도 한 번 확인해 주세요.</p></div>`:buddy('위에서부터 하나씩 체크해 봐요.','알리페이 본인 인증이 가장 오래 걸려요. 먼저 시작해 두세요.',1)}${prog(PREP,'prep')}${PREP.map((x,i)=>checkCard(x,'prep',i)).join('')}
 <p class="src">2026년 12월 29일에 확인한 내용이에요. 출입국 규정은 바뀔 수 있어서, 출발 전 운영진이 한 번 더 확인해 공지할게요.</p>`},
@@ -226,5 +227,5 @@ if(e.target.checked){const it=[...PREP.map(x=>['prep',x]),...PACK.map(x=>['pack'
 if(it&&it[0]==='prep'){toast('✅','체크했어요!');confetti(PREP.every(x=>done['prep-'+x.id])?70:24)}else toast('🧳','챙겼어요!');}
 rocket();
 const sc=window.scrollY;go(cur);window.scrollTo(0,sc);});
-dday();rocket();go(S.get('tab')||'home');
+dday();rocket();go('home');
 </script></body></html>
