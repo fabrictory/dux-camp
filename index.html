@@ -187,14 +187,14 @@ function rocket(){const n=PREP.length,d=PREP.filter(i=>done['prep-'+i.id]).lengt
 document.getElementById('rk').style.left=(p*100)+'%';document.getElementById('trail').style.width=(p*100)+'%';
 document.getElementById('tlab').textContent=p>=1?'🚀 준비 끝! 상하이에서 만나요':`출발 준비 ${d}/${n} · 하나씩 체크할수록 로켓이 상하이로 날아가요`}
 const V={
-home(){const P=PREP.filter(i=>!done['prep-'+i.id]).slice(0,3);
-return `<h2><span class="f">Our Journey</span>3박 4일, 어디를 가나요?</h2><svg class="squig" viewBox="0 0 300 70" width="200" aria-hidden="true"><path d="M4 52c26-6 34-40 52-36s-8 40 12 42 22-46 42-44 -6 42 16 42 20-40 40-40 0 38 22 38 30-30 44-46" fill="none" stroke="#F4C23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="lead">순서만 안내해요. 시간과 집합 장소는 운영진 공지로 알려 드려요. 현장 사정에 따라 순서가 바뀔 수 있어요.</p>
-${DAYS.map((d,i)=>`<div class="day${d.dk?' dk':''}" style="background:${d.c}"><span class="orb" aria-hidden="true">${['🛬','🤖','🚕','🎓'][i]}</span><div class="h"><span class="f">${d.d}</span><span class="dt">${d.dt}</span></div><div class="t">${d.t}${d.ko?' · '+d.ko:''}</div><ul>${d.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
-<h2 style="margin-top:22px;font-size:18px">새 소식은?</h2>
+home(){const P=PREP.filter(i=>!done['prep-'+i.id]);
+return `<h2 style="font-size:18px;margin-top:4px">새 소식은?</h2>
 ${NOTICES.map(n=>`<div class="card notice"><div class="d">${n.d}</div><h3>${n.t}</h3><p>${n.p}</p></div>`).join('')}
 <div class="buddy"><img src="${BUDDY}" alt="우주복을 입은 캠프 친구 캐릭터"><div class="bub" id="tip" role="button" tabindex="0">${TIPS[tipI%TIPS.length]}<span class="tap">눌러서 다음 이야기 →</span></div></div>
-<h2 style="margin-top:14px;font-size:18px">아직 남은 준비는?</h2>
-${P.length?P.map(i=>`<div class="card" style="padding:12px 14px"><b>${i.t}</b></div>`).join('')+`<button class="link" style="border:0;cursor:pointer" onclick="go('prep')">준비 목록 전체 보기</button>`:'<div class="card"><b>준비를 모두 마쳤어요.</b></div>'}`},
+<h2 style="margin-top:18px"><span class="f">Our Journey</span>3박 4일, 어디를 가나요?</h2><svg class="squig" viewBox="0 0 300 70" width="200" aria-hidden="true"><path d="M4 52c26-6 34-40 52-36s-8 40 12 42 22-46 42-44 -6 42 16 42 20-40 40-40 0 38 22 38 30-30 44-46" fill="none" stroke="#F4C23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="lead">순서만 안내해요. 시간과 집합 장소는 운영진 공지로 알려 드려요. 현장 사정에 따라 순서가 바뀔 수 있어요.</p>
+${DAYS.map((d,i)=>`<div class="day${d.dk?' dk':''}" style="background:${d.c}"><span class="orb" aria-hidden="true">${['🛬','🤖','🚕','🎓'][i]}</span><div class="h"><span class="f">${d.d}</span><span class="dt">${d.dt}</span></div><div class="t">${d.t}${d.ko?' · '+d.ko:''}</div><ul>${d.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<h2 style="margin-top:22px;font-size:18px">오늘 체크해 볼 것</h2>
+${P.length?P.map(i=>`<div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${i.t}</b>${(i.tags||[]).slice(0,1).map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join('')}</div>`).join('')+`<button class="link" style="border:0;cursor:pointer" onclick="go('prep')">준비 탭에서 하나씩 체크하기</button>`:'<div class="card"><b>준비를 모두 마쳤어요.</b></div>'}`},
 prep(){return `<h2><span class="f">Get Ready</span>출발 전에 무엇을 준비하나요?</h2><p class="lead">위에서부터 순서대로 하면 돼요. <span class="tag t-must">필수</span>는 꼭, <span class="tag t-good">권장</span>은 있으면 훨씬 편해요.</p>
 ${allDone(PREP,'prep')?`<div class="yay"><img src="${BUDDY}" alt=""><h3 style="margin:6px 0 2px">준비 끝! 상하이에서 만나요</h3><p style="margin:0;color:var(--mu);font-size:13.5px">짐 싸기 목록도 한 번 확인해 주세요.</p></div>`:buddy('위에서부터 하나씩 체크해 봐요.','알리페이 본인 인증이 가장 오래 걸려요. 먼저 시작해 두세요.',1)}${prog(PREP,'prep')}${PREP.map((x,i)=>checkCard(x,'prep',i)).join('')}
 <p class="src">2026년 12월 29일에 확인한 내용이에요. 출입국 규정은 바뀔 수 있어서, 출발 전 운영진이 한 번 더 확인해 공지할게요.</p>`},
